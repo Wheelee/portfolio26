@@ -84,33 +84,28 @@ export const aboutContent = {
 export const skillCategories: SkillCategory[] = [
   {
     id: 'languages',
-    name: 'Languages',
-    skills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS', 'PHP'],
+    name: 'Langages',
+    skills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS', 'PHP', 'Java', 'Kotlin', 'C#', 'SASS'],
   },
   {
     id: 'frameworks',
     name: 'Frameworks',
-    skills: ['React', 'Next.js', 'FastAPI', 'LangChain', 'Node.js'],
+    skills: ['React', 'Next.js', 'Vite', 'VueJS', 'FastAPI', 'Node.js', 'Flask', 'Pewee', 'Boostrap', 'Shadcn', 'DaisyUI', 'Symphony'],
   },
   {
     id: 'ai-ml',
-    name: 'AI / ML',
-    skills: ['PyTorch', 'HuggingFace', 'RAG', 'LLM Fine-tuning', 'OpenAI API', 'Embeddings'],
-  },
-  {
-    id: 'data',
-    name: 'Data Engineering',
-    skills: ['Apache Airflow', 'Spark', 'dbt', 'PostgreSQL', 'MongoDB', 'Redis'],
+    name: 'IA / ML',
+    skills: ['PyTorch', 'RAG', 'LLM', 'Claude API', 'Embeddings', 'TAL', 'Gradient Boosting', 'Forest', 'Statsmodel', 'Panda', 'Sk-learn', 'Seaborn', 'Matplolib'],
   },
   {
     id: 'infrastructure',
     name: 'Infrastructure',
-    skills: ['Docker', 'AWS', 'Vercel', 'CI/CD', 'Kubernetes', 'Terraform'],
+    skills: ['Docker', 'AWS', 'Vercel', 'CI/CD', 'Kubernetes', 'Terraform', 'Azure', 'GitLab'],
   },
   {
     id: 'tools',
-    name: 'Tools & Methods',
-    skills: ['Git', 'Figma', 'Agile', 'TDD', 'System Design', 'API Design'],
+    name: 'Outils & Méthodes',
+    skills: ['Git', 'Figma', 'Agile', 'API REST'],
   },
 ]
 
