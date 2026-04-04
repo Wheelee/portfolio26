@@ -95,7 +95,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'ai-ml',
     name: 'IA / ML',
-    skills: ['PyTorch', 'RAG', 'LLM', 'Claude API', 'Embeddings', 'TAL', 'Gradient Boosting', 'Forest', 'Statsmodel', 'Panda', 'Sk-learn', 'Seaborn', 'Matplolib'],
+    skills: ['PyTorch', 'Claude API', 'Embeddings', 'TAL', 'Gradient Boosting', 'Forest', 'Statsmodel', 'Panda', 'Sk-learn', 'Seaborn', 'Matplolib'],
   },
   {
     id: 'infrastructure',
