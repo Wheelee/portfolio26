@@ -46,6 +46,7 @@ export interface SkillCategory {
 export interface SocialLink {
   name: string
   url: string
+  href: string
   icon: string
 }
 
@@ -149,60 +150,96 @@ export const projects: Project[] = [
   {
     id: 'project-1',
     number: '001',
-    title: 'NEURAL PIPELINE',
-    category: 'AI / ML',
-    tags: ['LLM', 'RAG', 'Production'],
-    shortDescription: 'Enterprise RAG system with multi-modal retrieval and intelligent caching for sub-100ms responses.', 
-    fullDescription: `A production-grade Retrieval-Augmented Generation system designed for enterprise document intelligence. Features multi-modal retrieval combining dense and sparse embeddings, intelligent query routing, and a sophisticated caching layer that achieves sub-100ms P95 latency.
+    title: 'ANYTIME',
+    category: 'Web Game',
+    tags: ['Web Game', 'Historique', 'Culture'],
+    shortDescription: 'Anytime est un jeu permettant de tester sa culture générale en alignant des évènements dans le bon ordre chronologique.', 
+    fullDescription: `Une application web de "gamification" haute performance développée avec Next.js, conçue pour tester la culture générale via un moteur d'ordonnancement dynamique. Le système exploite le Server-Side Rendering (SSR) pour une indexation optimale des thématiques et une gestion d'états fluide, permettant de transformer des données historiques brutes en défis interactifs complexes.
 
-The system processes documents across multiple formats (PDF, DOCX, HTML) using custom extraction pipelines, generates hierarchical embeddings for improved retrieval precision, and employs a novel re-ranking strategy that combines semantic similarity with business relevance scoring.
+L'architecture repose sur des API Routes optimisées pour le traitement du scoring en temps réel, où chaque réponse est évaluée par un algorithme pondérant la précision chronologique et la vélocité de saisie. L'interface utilisateur, bâtie sur des composants réutilisables, intègre une logique de manipulation d'états rigoureuse pour assurer un retour visuel instantané lors du classement des événements, minimisant ainsi la latence perçue durant les sessions de jeu.
 
-Built with LangChain for orchestration, FastAPI for the serving layer, and deployed on AWS with auto-scaling capabilities handling 10k+ concurrent users.`, 
-    techStack: ['Python', 'LangChain', 'FastAPI', 'React', 'PostgreSQL', 'Redis', 'AWS'],
-    year: '2024',
+Le déploiement utilise les fonctionnalités de Vercel pour une mise à l'échelle automatique, avec une couche de persistance de données (via Prisma ou Supabase) gérant les classements mondiaux et les profils utilisateurs. La structure du projet a été pensée pour supporter une montée en charge fluide tout en garantissant un First Contentful Paint (FCP) minimal, essentiel pour l'engagement des joueurs.`, 
+    techStack: ['NextJS', 'Shadcn', 'Prisma'],
+    year: '2025',
     links: {
-      github: '#', 
-      live: '#',
+      github: 'https://github.com/waraiauyo/anytime-cli', 
     },
   },
   {
     id: 'project-2',
     number: '002',
-    title: 'DATASTREAM',
-    category: 'Data Engineering',
-    tags: ['Pipeline', 'Real-time', 'Scale'],
-    shortDescription: 'Real-time data platform processing 5M+ events daily with end-to-end observability.', 
-    fullDescription: `A comprehensive data platform architected for high-throughput event processing with real-time analytics capabilities. The system ingests data from 20+ sources, applies complex transformations, and serves insights through a unified API layer.
+    title: 'BABYPING',
+    category: 'Mobile Android',
+    tags: ['Android', 'Application', 'Guide'],
+    shortDescription: 'Application mobile qui accompagne les nouveaux parents dans la gestion de leur bébé.', 
+    fullDescription: `Une solution d'assistance parentale intelligente architecturée avec Jetpack Compose et Room Database pour la gestion proactive des routines pédiatriques. Le système synchronise les flux de données via une architecture MVVM, traite les opérations CRUD en temps réel avec Coroutines & Flow, et expose une interface réactive permettant le suivi rigoureux des soins du nourrisson. La plateforme intègre une persistance locale robuste avec gestion automatique des conflits, un moteur de suggestions contextuelles pour la réduction de la charge mentale, et une segmentation visuelle par catégories facilitant la prise de décision immédiate.
 
-Core features include exactly-once processing guarantees, automatic schema evolution, data quality monitoring with anomaly detection, and a self-service analytics interface. The pipeline achieves 99.9% uptime with built-in failover mechanisms.
+Les fonctionnalités clés incluent une interface utilisateur réactive basée sur Kotlin Multiplatform concepts, une gestion de base de données hors-ligne avec Room (SQLite), et une architecture MVVM (Model-View-ViewModel) garantissant une séparation nette entre la logique métier et l'UI. La plateforme intègre des composants de design personnalisés comme des gradients dynamiques, des menus contextuels pour la suppression de données, et un système de suggestions intelligentes basé sur l'état des routines.
 
-The observability stack provides end-to-end lineage tracking, performance metrics, and intelligent alerting that has reduced incident response time by 70%.`,
-    techStack: ['Apache Spark', 'Airflow', 'dbt', 'PostgreSQL', 'Kafka', 'Grafana'],
-    year: '2024',
+La stack technique repose sur Jetpack Compose pour le rendu déclaratif, Coroutines & Flow pour le traitement asynchrone des données, et Android Jetpack Lifecycle pour une stabilité optimale, réduisant les erreurs de synchronisation de 100% lors des interactions CRUD.`,
+    techStack: ['Jetpack Compose', 'Kotlin', 'Flow', 'ROOM'],
+    year: '2026',
     links: {
-      github: '#',
-      case: '#',
+      github: 'https://github.com/OussamaMaaroufi11/BabyPing',
     },
   },
   {
     id: 'project-3',
     number: '003',
-    title: 'INTERFACE_01',
-    category: 'Full Stack',
-    tags: ['Web App', 'Design System', 'Real-time'],
-    shortDescription: 'Collaborative workspace with real-time sync, AI assistance, and a custom design system.', // TODO: Replace
-    fullDescription: `A next-generation collaborative workspace that combines the flexibility of Notion with AI-powered productivity features. Built from the ground up with a custom design system, real-time multiplayer editing, and an integrated AI assistant.
+    title: 'WORLDPRIVACY',
+    category: 'Web Full Stack',
+    tags: ['Web App', 'Design System', 'World-map'],
+    shortDescription: 'Site web permettant de montrer le niveau de protection de données personnelles dans le monde.', // TODO: Replace
+    fullDescription: `WorldPrivacy est une plateforme d intelligence juridique conçue pour démocratiser l accès aux réglementations mondiales sur la protection de la vie privée. À une époque où la souveraineté numérique est devenue un enjeu géopolitique majeur, le site offre une vue d ensemble clarifiée des différents cadres législatifs, comme le RGPD ou le CCPA. L objectif est de transformer des textes de loi denses et complexes en une ressource visuelle accessible, permettant aux utilisateurs de comprendre instantanément le niveau de risque ou de protection associé à chaque territoire.
 
-The application features conflict-free replicated data types (CRDTs) for seamless collaboration, an extensible block-based editor, and smart features like auto-tagging, semantic search, and AI-generated summaries.
+L'architecture de la plateforme repose sur une cartographie interactive dynamique qui sert d interface de navigation principale. Les utilisateurs peuvent explorer le globe en temps réel, où chaque pays est coloré selon un indice de protection rigoureux, facilitant une analyse comparative immédiate entre les régions. En cliquant sur une zone, des panneaux latéraux contextuels affichent les fiches détaillées incluant les lois en vigueur, les autorités de régulation compétentes et les liens directs vers les sites officiels des instances de contrôle locales.
 
-Special attention was given to performance optimization, achieving 60fps interactions even with complex documents, and accessibility compliance following WCAG 2.1 AA standards.`,
-    techStack: ['Next.js', 'TypeScript', 'Supabase', 'TipTap', 'Tailwind', 'Vercel'],
-    year: '2023',
+Développé avec React.js, le projet exploite une stack moderne optimisée pour la fluidité et la rapidité d affichage des données géospatiales. La manipulation des fichiers GeoJSON est gérée par des librairies de visualisation performantes, garantissant un rendu fluide des frontières et des interactions, même sur mobile. L application est déployée sur l infrastructure Vercel, utilisant des protocoles de sécurité SSL automatiques et un réseau de distribution mondial pour assurer une haute disponibilité et une protection constante des données de navigation.`,
+    techStack: ['Next.js', 'Shadcn', 'Vercel'],
+    year: '2025',
     links: {
       live: 'https://worldprivacy-front.vercel.app/',
       github: 'https://github.com/worldprivacy/worldprivacy-front/tree/main/worldfront',
     },
   },
+  {
+    id: 'project-4',
+    number: '004',
+    title: 'PALETRONICS',
+    category: 'Mobile Application',
+    tags: ['Application', 'Game', 'Palet'],
+    shortDescription: 'Jeu mobile sur palet le but étant de marquer contre son adversaire.', // TODO: Replace
+    fullDescription: `A next-generation collaborative workspace that combines the flexibility of Notion with AI-powered productivity features. Built from the ground up with a custom design system, real-time multiplayer editing, and an integrated AI assistant.
+
+The application features conflict-free replicated data types (CRDTs) for seamless collaboration, an extensible block-based editor, and smart features like auto-tagging, semantic search, and AI-generated summaries.
+
+Special attention was given to performance optimization, achieving 60fps interactions even with complex documents, and accessibility compliance following WCAG 2.1 AA standards.`,
+    techStack: ['Java', 'ROOM'],
+    year: '2025',
+    links: {
+      live: 'https://worldprivacy-front.vercel.app/',
+      github: 'https://github.com/worldprivacy/worldprivacy-front/tree/main/worldfront',
+    },
+  },
+  {
+    id: 'project-5',
+    number: '005',
+    title: 'MSTRfinder',
+    category: 'Web Full Stack',
+    tags: ['Web App', 'Administration', 'API'],
+    shortDescription: 'Platforme de candidature pour les masters partout en France.', // TODO: Replace
+    fullDescription: `Un moteur de recherche et de comparaison de Masters conçu pour simplifier le parcours de candidature nationale. La plateforme centralise les données de l'offre de formation française en exploitant une architecture orientée services, permettant aux étudiants de naviguer à travers des milliers de cursus via une interface de data-visualisation intuitive et performante.
+
+Le système intègre un pipeline de consommation d'API REST pour synchroniser les statistiques clés en temps réel (taux d'accès, capacités d'accueil, débouchés professionnels). Grâce à une logique de filtrage avancée développée sous Next.js, l'application permet une analyse multi-critères croisée, transformant des jeux de données hétérogènes en indicateurs de performance lisibles, facilitant ainsi l'évaluation stratégique des chances d'admission pour chaque candidat.
+
+Côté infrastructure, le projet utilise des stratégies de mise en cache intelligente pour optimiser les appels API et garantir une fluidité de navigation maximale. L'interface, pensée "mobile-first", repose sur un système de gestion d'états robuste pour la sauvegarde des favoris et la simulation de dossiers de candidature, offrant une expérience personnalisée et persistante malgré la volatilité des sources de données externes.`,
+    techStack: ['Next.js', 'Shadcn', 'Vercel'],
+    year: '2025',
+    links: {
+      live: 'https://worldprivacy-front.vercel.app/',
+      github: 'https://github.com/worldprivacy/worldprivacy-front/tree/main/worldfront',
+    },
+  }
 ]
 
 // ═══════════════════════════════════════════════════════
@@ -237,16 +274,19 @@ export const socialLinks: SocialLink[] = [
     name: 'GitHub',
     url: 'https://github.com/Wheelee', 
     icon: 'github',
+    href: '',
   },
   {
     name: 'LinkedIn',
     url: 'https://www.linkedin.com/in/teremana-honore-1747032b8/', 
     icon: 'linkedin',
+    href: '',
   },
   {
-    name: 'Twitter',
+    name: 'Retour',
+    icon: 'back',
+    href: '#',
     url: '#', 
-    icon: 'twitter',
   },
 ]
 
